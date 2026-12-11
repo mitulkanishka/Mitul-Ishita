@@ -1,0 +1,306 @@
+/* Vertical positions are percentages of the original watercolor canvas.
+   Type sizes scale with the card width, including in the local editor. */
+@font-face {
+  font-family: "Kruti Dev 501";
+  src: url("./KrutiDev501-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.devanagari-kruti { display: none; }
+.kruti-ready .devanagari-kruti {
+  display: inline;
+  font-family: "Kruti Dev 501";
+  font-weight: 700;
+  user-select: none;
+}
+.kruti-ready .devanagari-unicode {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.illustrated-card {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 941 / 1672;
+  background: var(--paper);
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.events > .illustrated-card {
+  margin-bottom: 18px;
+  border: 1px solid #d9b98255;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.illustrated-card > .artwork {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: fill;
+}
+
+.illustrated-card > :where(h1, h2, p, .hero-prayer, .hero-invitation) {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 5%;
+  margin: 0;
+  font-size: var(--copy-size, 4.3cqw);
+  overflow-wrap: anywhere;
+}
+
+.hero-invitation p:first-child {
+  font-size: 3.8cqw;
+}
+
+.hero-invitation p:last-child {
+  font-size: 2.8cqw;
+}
+
+.illustrated-card p { margin: 0; }
+.hero-invitation p + p { margin-top: 1.4cqw; }
+.card-visually-hidden {
+  position: absolute;
+  inset: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.illustrated-hero {
+  --copy-size: 3.3cqw;
+  color: #1b3a2b;
+  font-family: "Times New Roman", serif;
+}
+
+.hero-prayer {
+  top: 15%;
+  color: #a32009;
+  font: 3.45cqw/1.18 "Nirmala UI", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+}
+
+.hero-invocation { font-weight: 900; }
+.hero-verse { font-size: 4cqw; }
+.hero-verse, .hero-invitation p, .hero-groom-family, .hero-bride-family { white-space: pre-line; }
+.hero-invitation {
+  top: 24.4%;
+  font-style: italic;
+  line-height: 1.14;
+}
+
+.hero-prayer .hero-verse {
+  margin-top: -0.5cqw;
+  line-height: 0.75;
+}
+
+.hero-groom, .hero-bride {
+  color: #a32009;
+  font: 10.7cqw/1 Candlescript, "Times New Roman", cursive;
+}
+
+.hero-groom { top: 35%; }
+.hero-groom-family { top: 41%; font-style: italic; }
+.hero-with { top: 45%; color: #99244a; font-size: 5.1cqw; }
+.hero-bride { top: 50.2%; }
+.hero-bride-family { top: 56%; font-style: italic; line-height: 1.49; }
+
+.illustrated-title {
+  top: var(--title);
+  color: var(--title-ink, currentColor);
+  font: var(--title-size, 11.5cqw)/1 Candlescript, "Times New Roman", cursive;
+}
+.illustrated-weekday { top: var(--weekday); }
+.illustrated-date-row {
+  top: var(--date);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--date-gap, 3cqw);
+}
+.illustrated-date-row strong {
+  font-size: 1.45em;
+  font-weight: 400;
+  line-height: 1;
+}
+.illustrated-time { top: var(--time); }
+.illustrated-venue-label { top: var(--venue-label); color: var(--label-ink, currentColor); }
+.illustrated-venue { top: var(--venue); }
+.illustrated-weekday, .illustrated-time, .illustrated-venue, .illustrated-venue-label { font-style: italic; }
+.illustrated-time, .illustrated-venue { white-space: pre-line; }
+.illustrated-time { text-transform: capitalize; }
+.illustrated-venue-label::before, .illustrated-venue-label::after { content: "·"; margin-inline: .35em; }
+
+.illustrated-mehendi {
+  --copy-size: 4.55cqw;
+  --title: 27.4%;
+  --title-size: 10.4cqw;
+  --title-ink: #244d19;
+  --weekday: 33.6%;
+  --date: 39.4%;
+  --time: 45.5%;
+  --venue-label: 49.2%;
+  --venue: 52.4%;
+  --label-ink: #244d19;
+  color: #790c0b;
+  font-family: "Times New Roman", serif;
+}
+
+.illustrated-haldi {
+  --copy-size: 4.8cqw;
+  --title: 10.4%;
+  --title-size: 15.6cqw;
+  --title-ink: #ad6103;
+  --weekday: 23.4%;
+  --date: 27.15%;
+  --time: 33%;
+  --venue-label: 38.2%;
+  --venue: 41.35%;
+  color: #850a0a;
+  font-family: "Times New Roman", serif;
+}
+
+.illustrated-haldi .illustrated-title {
+  text-shadow: 0 .025em #f7c64d;
+}
+.illustrated-haldi .illustrated-title:lang(hi) {
+  top: 6.6%;
+  font: 700 20cqw/1.1 "Nirmala UI", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+}
+.illustrated-mehendi .illustrated-date-row,
+.illustrated-haldi .illustrated-date-row { font-style: italic; }
+.illustrated-haldi .illustrated-date-row--split {
+  display: grid;
+  inset-inline: 0;
+  grid-template-columns: 44% 15% 41%;
+  gap: 0;
+}
+.illustrated-haldi .illustrated-date-row--split span:first-child { justify-self: end; }
+.illustrated-haldi .illustrated-date-row--split span:last-child { justify-self: start; margin-left: 3.5cqw; }
+
+.illustrated-sangeet {
+  --title: 20.9%;
+  --weekday: 31.5%;
+  --date: 34.75%;
+  --time: 40.95%;
+  --venue-label: 46.3%;
+  --venue: 49%;
+  color: #fff0bd;
+  font-family: "Times New Roman", serif;
+  text-shadow: 0 .04em .18em #3b2442;
+}
+.illustrated-sangeet .illustrated-date-row,
+.illustrated-wedding .illustrated-date-row { font-style: italic; }
+
+.illustrated-wedding {
+  --copy-size: 4.2cqw;
+  --title: 10.3%;
+  --title-size: 11.6cqw;
+  --title-ink: #73220e;
+  --weekday: 23.1%;
+  --date: 26.05%;
+  --time: 31.7%;
+  --venue-label: 35.6%;
+  --venue: 38.45%;
+  color: #733507;
+  font-family: "Times New Roman", serif;
+}
+
+.illustrated-subtitle {
+  top: 16.2%;
+  color: #fff8eb;
+  font: 700 4.4cqw/1.2 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+.illustrated-subtitle:lang(hi) {
+  font: 700 8cqw/1.1 "Nirmala UI", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+  text-transform: none;
+}
+.illustrated-wedding :is(.illustrated-weekday, .illustrated-date-row) { font-size: 4.3cqw; }
+.illustrated-wedding .illustrated-time { color: #fff6e6; text-shadow: 0 .06em .2em #692807; }
+.event-divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .65cqw;
+  color: var(--title-ink);
+  pointer-events: none;
+}
+.event-divider--date { width: 29cqw; }
+.event-divider--time { width: 40cqw; }
+.event-divider--venue { width: 21cqw; }
+.illustrated-wedding .event-divider {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.illustrated-wedding .event-divider--date { top: calc(var(--weekday) - 1.25cqw); }
+.illustrated-wedding .event-divider--time { top: calc(var(--time) - 1.8cqw); }
+.illustrated-wedding .event-divider--venue { top: calc(var(--venue-label) - .65cqw); }
+.event-divider::before, .event-divider::after {
+  content: "";
+  height: .74cqw;
+  background: currentColor;
+  clip-path: polygon(0 50%, 3% 0, 6% 35%, 100% 40%, 100% 60%, 6% 65%, 3% 100%);
+}
+.event-divider::after { transform: scaleX(-1); }
+.event-divider-flower {
+  position: relative;
+  display: grid;
+  width: 5.2cqw;
+  height: 2cqw;
+  place-items: center;
+}
+.event-divider--time .event-divider-flower { width: 6.3cqw; }
+.event-divider-flower > span, .event-divider-flower::before, .event-divider-flower::after {
+  width: 1.65cqw;
+  height: 1.65cqw;
+  border-radius: 74% 0;
+  background: currentColor;
+}
+.event-divider-flower > span { transform: translateY(-.25cqw) rotate(-45deg); }
+.event-divider-flower::before, .event-divider-flower::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+}
+.event-divider-flower::before {
+  left: .45cqw;
+  transform: rotate(-83deg);
+}
+.event-divider-flower::after {
+  right: .45cqw;
+  transform: rotate(-7deg);
+}
+
+.wedding-title-page { --title-ink: #a2743b; }
+.wedding-title-copy {
+  position: absolute;
+  top: 29%;
+  inset-inline: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wedding-title-copy h2 {
+  margin: 5.4cqw 0;
+  color: #843b48;
+  font: 20.5cqw/.98 Candlescript, cursive;
+}
+.wedding-title-copy h2 span, .wedding-title-copy h2 em { display: block; }
+.wedding-title-copy h2 em {
+  margin: 1.7cqw 0 3.5cqw;
+  color: #805d35;
+  font: italic 5.3cqw/1.25 Georgia, serif;
+  letter-spacing: .1em;
+}
+.wedding-title-copy [data-name="Mitul"] { transform: translateX(-7.3cqw); }
+.wedding-title-copy [data-name="Ishita"] { transform: translateX(-4.6cqw); }

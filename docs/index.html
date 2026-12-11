@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ishita and Mitul Kanishka wedding invitation">
+  <title>Wedding invitation · Local draft</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./assets/motion.css">
+  <link rel="stylesheet" href="./assets/illustrated-cards.css">
+</head>
+<body>
+  <aside class="workbench" aria-label="Draft controls">
+    <span class="eyebrow">YOUR WEDDING INVITATION</span>
+    <h1>A little glimpse<br>of your forever.</h1>
+    <p>First draft</p>
+    <div class="draft-detail"><span>01</span><p>Roopa & Anoop’s opening</p></div>
+    <div class="draft-detail"><span>02</span><p>Saiyam & Jenny’s invitation</p></div>
+    <div class="draft-detail"><span>03</span><p>A matching, local RSVP</p></div>
+    <button id="edit" class="solid">Edit invitation</button>
+    <button id="replay" class="outline">Replay opening</button>
+    <a class="export-link" href="/api/rsvps.csv" download>Download local RSVPs ↗</a>
+    <p class="local-note">Private preview · saved on this computer</p>
+  </aside>
+  <div class="phone" id="phone">
+    <div id="opening" class="opening">
+      <video id="opening-video" playsinline muted preload="auto" aria-label="Floral envelope opening"></video>
+      <button id="start" class="tap">✦ &nbsp; TAP HERE &nbsp; ✦</button>
+      <button id="skip" class="skip">Skip opening</button>
+    </div>
+    <main id="invitation" hidden></main>
+    <button id="music" class="music" aria-label="Play background music" hidden>♫</button>
+    <audio id="audio" loop preload="metadata"></audio>
+  </div>
+  <button id="mobile-edit" class="mobile-edit">Edit draft</button>
+  <dialog id="editor">
+    <form id="edit-form">
+      <header><div><span class="eyebrow">MAKE IT YOURS</span><h2>Edit invitation</h2></div><button type="button" id="close-editor" class="icon" aria-label="Close editor">×</button></header>
+      <p class="editor-note">Edit the invitation and ceremony wording below. The illustrated layout places the text over the watercolor artwork. The opening video has its own lettering.</p>
+      <label class="check"><input id="artwork-mode" type="checkbox"> Use illustrated card layout</label>
+      <div id="edit-fields"></div>
+      <p id="edit-status" role="status"></p>
+      <footer><button type="button" id="cancel-editor" class="outline">Cancel</button><button type="submit" class="solid">Save & preview</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
