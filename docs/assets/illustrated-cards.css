@@ -65,6 +65,9 @@
 
 .illustrated-card p { margin: 0; }
 .hero-invitation p + p { margin-top: 1.4cqw; }
+.illustrated-hero :is(.hero-invitation, .hero-groom-family, .hero-with, .hero-bride-family) {
+  -webkit-text-stroke: .045cqw currentColor;
+}
 .card-visually-hidden {
   position: absolute;
   inset: auto;
@@ -282,6 +285,30 @@
 }
 
 .wedding-title-page { --title-ink: #a2743b; }
+.wedding-scroll-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(100% - 62px);
+  top: calc(min(100%, 100svh) - 62px);
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #bb945c;
+  border-radius: 99px;
+  background: #fff8e9;
+  color: #733e48;
+  box-shadow: 0 2px 8px #59321829;
+  font: 600 13px/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wedding-scroll-hint:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wedding-scroll-hint span { font-size: 17px; }
 .wedding-title-copy {
   position: absolute;
   top: 29%;

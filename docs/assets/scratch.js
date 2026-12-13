@@ -11,6 +11,22 @@ export function setupScratchReveal(button) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return;
+  const brush = document.createElement("canvas");
+  brush.width = brush.height = 64;
+  const ink = brush.getContext("2d");
+  const brushEdge = ink.createRadialGradient(32, 32, 19, 32, 32, 32);
+  brushEdge.addColorStop(0, "#000");
+  brushEdge.addColorStop(.72, "#000b");
+  brushEdge.addColorStop(1, "#0000");
+  ink.beginPath();
+  for (let i = 0; i < 36; i++) {
+    const angle = Math.PI * 2 * i / 36;
+    const radius = 27 + 4 * Math.sin(i * 2.3);
+    ink.lineTo(32 + radius * Math.cos(angle), 32 + radius * Math.sin(angle));
+  }
+  ink.closePath();
+  ink.fillStyle = brushEdge;
+  ink.fill();
 
   let pointerId = null;
   let touchId = null;
@@ -18,6 +34,7 @@ export function setupScratchReveal(button) {
   let start;
   let last;
   let strokeStarted = false;
+  let brushWidth;
 
   function prepareLayer(bounds) {
     canvas.width = Math.round(bounds.width);
@@ -28,16 +45,27 @@ export function setupScratchReveal(button) {
     coating.addColorStop(1, "#a04465");
     context.fillStyle = coating;
     context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = "#fff9e43b";
+    for (let y = 3; y < canvas.height; y += 5) {
+      for (let x = 3; x < canvas.width; x += 6) {
+        context.fillRect(x + (y % 4), y + (x % 3), 1, 1);
+      }
+    }
+    context.fillStyle = "#fff7ec";
+    context.font = "12px Georgia";
+    context.letterSpacing = "2px";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(button.textContent.trim().replace(/\s+/g, " "), canvas.width / 2, canvas.height / 2);
     context.globalCompositeOperation = "destination-out";
-    context.lineWidth = Math.max(22, Math.min(36, canvas.height * .32));
-    context.lineCap = "round";
+    brushWidth = Math.max(16, Math.min(41, canvas.height * .2));
     button.append(canvas);
     button.classList.add("has-scratch-layer");
   }
 
   function scratchedEnough() {
-    const columns = 16;
-    const rows = 12;
+    const columns = 30;
+    const rows = 24;
     const { width, height } = canvas;
     const pixels = context.getImageData(0, 0, width, height).data;
     let erased = 0;
@@ -45,10 +73,10 @@ export function setupScratchReveal(button) {
       const y = Math.floor((row + .5) * height / rows);
       for (let col = 0; col < columns; col++) {
         const x = Math.floor((col + .5) * width / columns);
-        if (pixels[4 * (y * width + x) + 3] < 128) erased++;
+        erased += 1 - pixels[4 * (y * width + x) + 3] / 255;
       }
     }
-    return erased >= columns * rows * .23;
+    return erased >= columns * rows * .41;
   }
 
   function startStroke(input) {
@@ -65,14 +93,18 @@ export function setupScratchReveal(button) {
     if (!canvas.isConnected) prepareLayer(bounds);
     const scaleX = canvas.width / bounds.width;
     const scaleY = canvas.height / bounds.height;
-    context.beginPath();
-    context.moveTo((last.x - bounds.left) * scaleX, (last.y - bounds.top) * scaleY);
-    context.lineTo((point.x - bounds.left) * scaleX, (point.y - bounds.top) * scaleY);
-    context.stroke();
+    const fromX = (last.x - bounds.left) * scaleX;
+    const fromY = (last.y - bounds.top) * scaleY;
+    const deltaX = (point.x - last.x) * scaleX;
+    const deltaY = (point.y - last.y) * scaleY;
+    const steps = Math.max(1, Math.ceil(Math.hypot(deltaX, deltaY) / (brushWidth * .13)));
+    for (let i = 0; i <= steps; i++) {
+      const x = fromX + deltaX * i / steps;
+      const y = fromY + deltaY * i / steps;
+      context.drawImage(brush, x - brushWidth / 2, y - brushWidth / 2, brushWidth, brushWidth);
+    }
     last = point;
-    const acrossPanel = Math.abs(point.x - start.x) >= bounds.width * .62 ||
-      Math.abs(point.y - start.y) >= bounds.height * .72;
-    if (acrossPanel || scratchedEnough()) reveal();
+    if (scratchedEnough()) reveal();
   }
 
   button.onpointerdown = (event) => {

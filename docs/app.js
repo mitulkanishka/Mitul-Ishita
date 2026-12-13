@@ -1,7 +1,7 @@
 const mapLink=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'#'}catch{return '#'}};
 import { setupMotion } from './assets/motion.js';
 import { embedRsvp } from './assets/rsvp.js';
-import { setupScratchReveal } from "./assets/scratch.js?v=2";
+import { setupScratchReveal } from "./assets/scratch.js?v=3";
 const $=s=>document.querySelector(s);
 let config,editCopy,countdownTimer,openingTimer;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -52,8 +52,31 @@ function weddingTitle() {
         <span data-name="${escape(second)}">${escape(second)}</span></h2>
       ${eventDivider("venue")}
     </div>
+    <button class="wedding-scroll-hint" type="button">Scroll to read <span aria-hidden="true">↓</span></button>
   </section>`;
 }
+
+function setupWeddingScrollHint(invitation) {
+  const hint = invitation.querySelector(".wedding-scroll-hint");
+  if (!hint) return;
+  hint.onclick = () => {
+    const details = hint.closest(".wedding-title-page").nextElementSibling;
+    if (!details) return;
+    hint.hidden = true;
+    details.tabIndex = -1;
+    details.focus({ preventScroll: true });
+    details.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    });
+  };
+}
+
+window.addEventListener("scroll", () => {
+  const invitation = $("#invitation");
+  if (invitation.hidden || window.scrollY <= 6) return;
+  const hint = invitation.querySelector(".wedding-scroll-hint:not([hidden])");
+  if (hint) hint.hidden = true;
+}, { passive: true });
 
 function illustratedHero() {
   const { invocation, verse, groomFamily, brideFamily } = config.heroTypography;
@@ -86,7 +109,7 @@ function illustratedDate(date) {
   if (!parts) return `<p class="illustrated-date-row">${escape(date)}</p>`;
   const [, weekday, day, month, year] = parts.map(escape);
   return `<p class="card-visually-hidden">${escape(date)}</p>
-    <p class="illustrated-weekday" aria-hidden="true">on ${weekday}</p>
+    <p class="illustrated-weekday" aria-hidden="true">${weekday}</p>
     <p class="illustrated-date-row illustrated-date-row--split" aria-hidden="true">
       <span>${month}</span><strong>${day}</strong><span>${year}</span>
     </p>`;
@@ -136,6 +159,7 @@ function render(){
  <section class="section"><h2 class="script">${escape(config.rsvpTitle)}</h2>${ornament}<p>${escape(config.rsvpMessage)}</p><form id="rsvp-form" class="rsvp-form"><label for="guest-name">Your name *</label><input id="guest-name" name="name" required maxlength="120" autocomplete="name"><label for="guest-phone">Your number *</label><input id="guest-phone" name="phone" type="tel" required maxlength="24" autocomplete="tel" inputmode="tel"><label for="attendance">Will you attend? *</label><select name="attendance" id="attendance" required><option value="">Choose your response</option><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select><div id="guest-count-wrap"><label for="guests">Number of guests, including you *</label><input id="guests" name="guests" type="number" min="1" max="50" value="1" required></div><fieldset id="travel-options" class="travel-options" hidden disabled><legend>Which travel route would you prefer?</legend><label class="travel-choice"><input type="radio" name="travel_route" value="kolkata_train" required><span>Flight via Kolkata + train to Raiganj<br><small>Take Radhikapur Express</small></span></label><label class="travel-choice"><input type="radio" name="travel_route" value="bagdogra" required><span>Flight via Bagdogra (Siliguri)</span></label><label class="travel-choice"><input type="radio" name="travel_route" value="purnea" required><span>Flight via Purnea -> Cab to Raiganj</span></label></fieldset><button class="gold" type="submit">Send my response</button><p class="privacy">Draft preview: responses are saved only on this computer.</p><p class="rsvp-status" id="rsvp-status" role="status"></p></form></section>
  <section class="section signoff"><span class="eyebrow">WITH LOVE &amp; WARM REGARDS</span><h2 class="script">${escape(config.signoffNames||config.names)}</h2><p>${escape(config.dateLabel)}</p>${ornament}</section>`;
  setupMotion($('#invitation'),config);
+  setupWeddingScrollHint($("#invitation"));
  const invitation = $('#invitation');
  if (invitation.querySelector('.devanagari-kruti') && document.fonts) {
    document.fonts.load('700 16px "Kruti Dev 501"').then(faces => {
