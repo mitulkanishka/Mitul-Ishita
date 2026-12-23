@@ -5,9 +5,21 @@
   <meta name="description" content="Ishita and Mitul Kanishka wedding invitation">
   <title>Wedding invitation · Local draft</title>
   <link rel="icon" href="data:,">
+  <!-- Start every critical download in parallel instead of waiting on app.js -> config.json -> images. -->
+  <link rel="preload" href="./assets/opening-poster.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="./config.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="./assets/motion.js">
+  <link rel="modulepreload" href="./assets/rsvp.js?v=2">
+  <link rel="modulepreload" href="./assets/scratch.js?v=5">
+  <link rel="modulepreload" href="./assets/celebrate.js?v=1">
+  <link rel="preload" href="./assets/Candlescript.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/wedding-title-garden.webp" as="image" type="image/webp">
+  <link rel="preload" href="./assets/recreated/01-invitation-garden.webp" as="image" type="image/webp">
+  <link rel="preconnect" href="https://script.google.com">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./assets/motion.css">
   <link rel="stylesheet" href="./assets/illustrated-cards.css">
+  <link rel="stylesheet" href="./assets/celebrate.css?v=1">
 </head>
 <body>
   <aside class="workbench" aria-label="Draft controls">
@@ -24,7 +36,7 @@
   </aside>
   <div class="phone" id="phone">
     <div id="opening" class="opening">
-      <video id="opening-video" playsinline muted preload="auto" poster="./assets/opening-poster.jpg" aria-label="Floral envelope opening"></video>
+      <video id="opening-video" src="./assets/opening-im.mp4" playsinline muted preload="auto" poster="./assets/opening-poster.webp" aria-label="Floral envelope opening"></video>
       <button id="start" class="tap">✦ &nbsp; TAP HERE &nbsp; ✦</button>
       <button id="skip" class="skip">Skip opening</button>
     </div>

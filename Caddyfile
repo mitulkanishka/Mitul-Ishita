@@ -1,0 +1,11 @@
+# Static server for docs/: compressed responses, cacheable media, always-fresh HTML, config and app code.
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	@media path /assets/*
+	header @media Cache-Control "public, max-age=86400, stale-while-revalidate=2592000"
+	@page not path /assets/*
+	header @page Cache-Control "no-cache"
+	header X-Content-Type-Options nosniff
+	file_server
+}

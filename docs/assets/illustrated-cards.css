@@ -2,7 +2,7 @@
    Type sizes scale with the card width, including in the local editor. */
 @font-face {
   font-family: "Kruti Dev 501";
-  src: url("./KrutiDev501-Bold.ttf") format("truetype");
+  src: url("./KrutiDev501-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;

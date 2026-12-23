@@ -9,7 +9,7 @@
   "opening": "./assets/opening-im.mp4",
   "music": "./assets/background.mp3",
   "artworkMode": true,
-  "hero": "./assets/recreated/01-invitation-garden.png",
+  "hero": "./assets/recreated/01-invitation-garden.webp",
   "heroBackground": "",
   "invitation": "Request the honour of your presence to grace\nthe Wedding Ceremony of their son",
   "heroTypography": {
@@ -25,7 +25,7 @@
       "time": "03:00 PM onwards",
       "venue": "BSF Campus, Raiganj, WB",
       "layout": "mehendi",
-      "image": "./assets/recreated/02-shagun-ki-mehendi-raised-arch.png",
+      "image": "./assets/recreated/02-shagun-ki-mehendi-raised-arch.webp",
       "background": ""
     },
     {
@@ -35,7 +35,7 @@
       "time": "10:30 AM onwards",
       "venue": "BSF Campus, Raiganj, WB",
       "layout": "haldi",
-      "image": "./assets/recreated/03-haldi.png",
+      "image": "./assets/recreated/03-haldi.webp",
       "background": ""
     },
     {
@@ -44,7 +44,7 @@
       "time": "06:30 PM onwards",
       "venue": "BSF Campus, Raiganj, WB",
       "layout": "sangeet",
-      "image": "./assets/recreated/04-sangeet-night.png",
+      "image": "./assets/recreated/04-sangeet-night.webp",
       "background": ""
     },
     {
@@ -54,7 +54,7 @@
       "time": "07:00 PM onwards",
       "venue": "BSF Campus, Raiganj, WB",
       "layout": "wedding",
-      "image": "./assets/recreated/05-shubh-vivah.png",
+      "image": "./assets/recreated/05-shubh-vivah.webp",
       "background": ""
     },
     {
@@ -63,7 +63,7 @@
       "time": "07:00 PM onwards",
       "venue": "BSF Campus, Raiganj, WB",
       "layout": "reception",
-      "image": "./assets/recreated/06-reception.png",
+      "image": "./assets/recreated/06-reception.webp",
       "background": ""
     }
   ],

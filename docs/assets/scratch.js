@@ -1,7 +1,9 @@
 export function setupScratchReveal(button) {
   const reveal = () => {
+    if (button.disabled) return;
     button.classList.add("revealed");
     button.disabled = true;
+    button.dispatchEvent(new CustomEvent("scratch-reveal", { bubbles: true }));
   };
   button.onkeydown = (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;

@@ -1,12 +1,13 @@
 const mapLink=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:'#'}catch{return '#'}};
 import { setupMotion } from './assets/motion.js';
-import { embedRsvp } from './assets/rsvp.js';
-import { setupScratchReveal } from "./assets/scratch.js?v=3";
+import { embedRsvp } from './assets/rsvp.js?v=2';
+import { setupScratchReveal } from "./assets/scratch.js?v=5";
+import { celebrate } from "./assets/celebrate.js?v=1";
 const $=s=>document.querySelector(s);
 let config,editCopy,countdownTimer,openingTimer;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ornament='<div class="ornament" aria-hidden="true">❀</div>';
-const receptionCard=e=>`<figure class="reception-card"><img class="artwork ceremony-image" src="${escape(e.image)}" alt="Ivory floral arch overlooking a misty lake" loading="lazy">
+const receptionCard=e=>`<figure class="reception-card"><img class="artwork ceremony-image" width="941" height="1672" decoding="async" src="${escape(e.image)}" alt="Ivory floral arch overlooking a misty lake" loading="lazy">
     <figcaption class="reception-copy">
       <h2>${escape(e.title)}</h2>
       ${eventDivider("date")}
@@ -17,10 +18,10 @@ const receptionCard=e=>`<figure class="reception-card"><img class="artwork cerem
       <p class="illustrated-venue-label">Venue</p>
       <p class="illustrated-venue">${escape(e.venue)}</p>
     </figcaption>
-    <div class="reception-swing"><svg class="swing-ropes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 6 L23 79 M88 6 L78 79" fill="none" stroke="#916b2f" stroke-width=".65"/><path d="M12 6 L23 79 M88 6 L78 79" fill="none" stroke="#e9ca78" stroke-width=".3" stroke-dasharray=".4 .25"/></svg><img class="swing-couple" src="./assets/reception-swing.png" alt="Bride and groom on a swing moving gently front and back" loading="lazy"></div></figure>`;
+    <div class="reception-swing"><svg class="swing-ropes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 6 L23 79 M88 6 L78 79" fill="none" stroke="#916b2f" stroke-width=".65"/><path d="M12 6 L23 79 M88 6 L78 79" fill="none" stroke="#e9ca78" stroke-width=".3" stroke-dasharray=".4 .25"/></svg><img class="swing-couple" src="./assets/reception-swing.webp" width="1024" height="1536" decoding="async" alt="Bride and groom on a swing moving gently front and back" loading="lazy"></div></figure>`;
 const textCard=(title,copy,bg,kicker='')=>`<section class="text-card" ${bg?`style="background-image:url('${escape(bg)}')"`:''}><div class="text-card-content"><p class="kicker">${escape(kicker)}</p>${ornament}<h2>${escape(title)}</h2><p>${escape(copy)}</p>${ornament}</div></section>`;
 const illustratedLayouts = new Set(['mehendi', 'haldi', 'sangeet', 'wedding']);
-const artwork = (src, attributes = '') => `<img class="artwork" src="${escape(src)}" alt="" ${attributes}>`;
+const artwork = (src, attributes = '') => `<img class="artwork" width="941" height="1672" decoding="async" src="${escape(src)}" alt="" ${attributes}>`;
 
 // Verified glyph sequences for the card’s Devanagari text in Kruti Dev 501.
 // Keep standard Devanagari as the editable and accessible source.
@@ -44,7 +45,7 @@ function weddingTitle() {
   if (!first || !second) return "";
   const titleArt = new URL("./assets/wedding-title-garden.webp", import.meta.url).href;
   return `<section class="illustrated-card wedding-title-page">
-    <img class="artwork" src="${escape(titleArt)}" alt="" fetchpriority="high">
+    <img class="artwork" width="941" height="1672" decoding="async" src="${escape(titleArt)}" alt="" fetchpriority="high">
     <div class="wedding-title-copy">
       ${eventDivider("venue")}
       <h2><span data-name="${escape(first)}">${escape(first)}</span>
@@ -137,11 +138,11 @@ function renderHero() {
     return textCard(config.names, [config.hosts, config.invitation, config.dateLabel].filter(Boolean).join('\n\n'), config.heroBackground, 'THE WEDDING CELEBRATION');
   }
   if (config.heroTypography) return illustratedHero();
-  return `<img class="artwork" src="${escape(config.hero)}" alt="${escape(config.names)} wedding invitation">`;
+  return `<img class="artwork" width="941" height="1672" decoding="async" src="${escape(config.hero)}" alt="${escape(config.names)} wedding invitation">`;
 }
 
 function renderEvent(event) {
-  if (event.layout === 'reception' || event.image === './assets/reception-background.png') return receptionCard(event);
+  if (event.layout === 'reception' || event.image === './assets/reception-background.webp') return receptionCard(event);
   if (!config.artworkMode) {
     return textCard([event.title, event.subtitle].filter(Boolean).join(' — '), [event.date, event.time, event.venue].filter(Boolean).join('\n'), event.background, 'JOIN US FOR');
   }
@@ -153,9 +154,9 @@ function toast(message){$('#toast').textContent=message;$('#toast').classList.ad
 function render(){
  document.documentElement.style.setProperty('--accent',config.accent);document.documentElement.style.setProperty('--paper',config.paper);document.body.style.setProperty('--accent',config.accent);document.body.style.setProperty('--paper',config.paper);
  document.title=config.names+' · Wedding invitation';
- $('#audio').src=config.music;$('#opening-video').src=config.opening;
- $('#invitation').innerHTML=weddingTitle()+renderHero()+`<section class="section countdown-section">${ornament}<div class="countdown-wrap"><img src="./assets/countdown.png" alt="Floral date frame"><div class="date-content"><p>${escape(config.dateLabel)}</p><div class="digits" id="countdown"></div><button class="scratch" id="scratch" aria-label="Scratch to reveal wedding date">✦ &nbsp; SCRATCH TO REVEAL &nbsp; ✦</button></div></div></section><div class="events">`+config.events.map(renderEvent).join('')+`</div>
- <section class="section venues"><h2 class="script">Where We Celebrate</h2>${ornament}${config.venues.map(v=>`<div class="venue-card"><span class="eyebrow">${escape(v.label)}</span><h3>${escape(v.name)}</h3>${v.address?`<p class="address">${escape(v.address)}</p>`:''}<a class="map-preview" href="${escape(mapLink(v.mapUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Google Map location: ${escape(v.name)}"><iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1s${encodeURIComponent(v.mapQuery||v.name+' '+v.address)}" title="Map of ${escape(v.name)}" loading="eager" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"></iframe><span>Google Map location ↗</span></a></div>`).join('')}</section>
+ $('#audio').src=config.music;if ($("#opening-video").getAttribute("src") !== config.opening) $('#opening-video').src=config.opening;
+ $('#invitation').innerHTML=weddingTitle()+renderHero()+`<section class="section countdown-section">${ornament}<div class="countdown-wrap"><img src="./assets/countdown.webp" alt="Floral date frame" width="894" height="714" decoding="async"><div class="date-content"><p>${escape(config.dateLabel)}</p><div class="digits" id="countdown"></div><button class="scratch" id="scratch" aria-label="Scratch to reveal wedding date">✦ &nbsp; SCRATCH TO REVEAL &nbsp; ✦</button></div></div></section><div class="events">`+config.events.map(renderEvent).join('')+`</div>
+ <section class="section venues"><h2 class="script">Where We Celebrate</h2>${ornament}${config.venues.map(v=>`<div class="venue-card"><span class="eyebrow">${escape(v.label)}</span><h3>${escape(v.name)}</h3>${v.address?`<p class="address">${escape(v.address)}</p>`:''}<a class="map-preview" href="${escape(mapLink(v.mapUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Google Map location: ${escape(v.name)}"><iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1s${encodeURIComponent(v.mapQuery||v.name+' '+v.address)}" title="Map of ${escape(v.name)}" loading="lazy" tabindex="-1" aria-hidden="true" referrerpolicy="no-referrer-when-downgrade"></iframe><span>Google Map location ↗</span></a></div>`).join('')}</section>
  <section class="section"><h2 class="script">${escape(config.rsvpTitle)}</h2>${ornament}<p>${escape(config.rsvpMessage)}</p><form id="rsvp-form" class="rsvp-form"><label for="guest-name">Your name *</label><input id="guest-name" name="name" required maxlength="120" autocomplete="name"><label for="guest-phone">Your number *</label><input id="guest-phone" name="phone" type="tel" required maxlength="24" autocomplete="tel" inputmode="tel"><label for="attendance">Will you attend? *</label><select name="attendance" id="attendance" required><option value="">Choose your response</option><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select><div id="guest-count-wrap"><label for="guests">Number of guests, including you *</label><input id="guests" name="guests" type="number" min="1" max="50" value="1" required></div><fieldset id="travel-options" class="travel-options" hidden disabled><legend>Which travel route would you prefer?</legend><label class="travel-choice"><input type="radio" name="travel_route" value="kolkata_train" required><span>Flight via Kolkata + train to Raiganj<br><small>Take Radhikapur Express</small></span></label><label class="travel-choice"><input type="radio" name="travel_route" value="bagdogra" required><span>Flight via Bagdogra (Siliguri)</span></label><label class="travel-choice"><input type="radio" name="travel_route" value="purnea" required><span>Flight via Purnea -> Cab to Raiganj</span></label></fieldset><button class="gold" type="submit">Send my response</button><p class="privacy">Draft preview: responses are saved only on this computer.</p><p class="rsvp-status" id="rsvp-status" role="status"></p></form></section>
  <section class="section signoff"><span class="eyebrow">WITH LOVE &amp; WARM REGARDS</span><h2 class="script">${escape(config.signoffNames||config.names)}</h2><p>${escape(config.dateLabel)}</p>${ornament}</section>`;
  setupMotion($('#invitation'),config);
@@ -168,6 +169,7 @@ function render(){
  }
  clearInterval(countdownTimer);countdownTimer=setInterval(updateCountdown,1000);updateCountdown();
   setupScratchReveal($("#scratch"));
+  $("#scratch").addEventListener("scratch-reveal", (event) => celebrate(event.target.closest(".countdown-section"), event.target.getBoundingClientRect(), $(".date-content").getBoundingClientRect()));
  if (embedRsvp($('#rsvp-form'), config.rsvpWebAppUrl)) return;
  const note = document.createElement('p');
  note.textContent = 'RSVP will open soon. Please contact the hosts to respond.';
@@ -184,3 +186,11 @@ $('#skip').onclick=()=>{playMusic();finishOpening()};
 $('#music').onclick=()=>{$('#audio').paused?playMusic():$('#audio').pause();updateMusic()};$('#audio').onpause=updateMusic;$('#audio').onplay=updateMusic;
 $('#replay').onclick=()=>{clearTimeout(openingTimer);$('#audio').pause();$('#opening-video').currentTime=0;$('#opening').hidden=false;$('#invitation').hidden=true;$('#music').hidden=true;$('#start').hidden=false;$('#start').disabled=false;window.scrollTo({top:0,behavior:'instant'})};
 try{const response=await fetch('./config.json');if(!response.ok)throw Error();config=await response.json();render()}catch{$('#start').textContent='Please refresh the invitation';$('#start').disabled=true;toast('Unable to load the invitation configuration.')}
+
+// After first paint, load the RSVP form, maps and remaining artwork in the background (while the
+// opening plays) so everything is ready before guests scroll to it.
+function warmArtwork() {
+  const warm = () => document.querySelectorAll('#invitation iframe[loading="lazy"], #invitation img[loading="lazy"]').forEach(el => { el.loading = "eager"; });
+  "requestIdleCallback" in window ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500);
+}
+document.readyState === "complete" ? warmArtwork() : addEventListener("load", warmArtwork, { once: true });
