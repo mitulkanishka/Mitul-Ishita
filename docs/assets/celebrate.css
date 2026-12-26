@@ -1,0 +1,117 @@
+/* Scratch reveal celebration: burst from the card, then a gentle float that stays. */
+.celebration {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.celebration > span {
+  position: absolute;
+  display: block;
+}
+.celebration svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pop-flash,
+.pop-ring {
+  left: var(--ox);
+  top: var(--oy);
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  opacity: 0;
+}
+.pop-flash {
+  background: radial-gradient(circle, #fff9ec 0, #ffe1b8cc 30%, #f6b9c855 55%, transparent 70%);
+  animation: pop-flash .75s ease-out both;
+}
+.pop-ring {
+  border: 2px solid #e2b36299;
+  box-shadow: 0 0 18px #f3c98f88, inset 0 0 12px #f6b9c866;
+  animation: pop-ring .9s cubic-bezier(.2, .7, .3, 1) both;
+}
+.pop-ring--late {
+  border-color: #d3778977;
+  animation-delay: .14s;
+}
+
+.pop {
+  left: var(--ox);
+  top: var(--oy);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  /* Resting state doubles as the reduced-motion layout. */
+  transform: translate(var(--tx), var(--ty)) rotate(var(--rot));
+  opacity: var(--rest);
+  filter: drop-shadow(0 2px 3px #8139471f);
+  animation: pop-burst var(--burst) cubic-bezier(.12, .8, .25, 1) var(--delay) both;
+}
+.pop--balloon { height: calc(var(--size) * 1.65); }
+.pop--ribbon { height: calc(var(--size) * 2.8); }
+.pop-float {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: pop-float var(--float) ease-in-out calc(var(--delay) + var(--burst)) infinite alternate;
+}
+
+.pop-rise {
+  left: var(--x);
+  bottom: 0;
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  animation: pop-rise var(--rise) linear var(--delay) infinite;
+}
+.pop-rise.pop--balloon { height: calc(var(--size) * 1.65); }
+
+.celebrating .digits div {
+  animation: digit-pop .7s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.celebrating .digits div:nth-child(2) { animation-delay: .07s; }
+.celebrating .digits div:nth-child(3) { animation-delay: .14s; }
+.celebrating .digits div:nth-child(4) { animation-delay: .21s; }
+
+.motion-paused .celebration *,
+.motion-card:not(.motion-visible) .celebration * {
+  animation-play-state: paused;
+}
+
+@keyframes pop-flash {
+  0% { opacity: 0; transform: scale(.2); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+@keyframes pop-ring {
+  0% { opacity: 1; transform: scale(.15); }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+@keyframes pop-burst {
+  0% { opacity: 0; transform: translate(0, 0) scale(.15) rotate(0deg); }
+  10% { opacity: 1; }
+  62% { opacity: 1; transform: translate(calc(var(--tx) * 1.07), calc(var(--ty) * 1.07 - 12px)) scale(1.18) rotate(calc(var(--rot) * .8)); }
+  100% { opacity: var(--rest); transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot)); }
+}
+@keyframes pop-float {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--sway), var(--bob)) rotate(var(--spin)); }
+}
+@keyframes pop-rise {
+  0% { opacity: 0; transform: translate(0, 40px) rotate(-6deg); }
+  12% { opacity: .55; }
+  50% { transform: translate(var(--sway), calc(-50cqh)) rotate(6deg); }
+  85% { opacity: .45; }
+  100% { opacity: 0; transform: translate(0, calc(-100cqh - 50px)) rotate(-6deg); }
+}
+@keyframes digit-pop {
+  0% { transform: scale(.6); opacity: .2; }
+  100% { transform: scale(1); opacity: 1; }
+}
